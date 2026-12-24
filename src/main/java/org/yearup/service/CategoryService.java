@@ -20,13 +20,11 @@ public class CategoryService
 
     public List<Category> getAllCategories()
     {
-        // get all categories
         return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
     {
-        // get category by id
         return categoryRepository.findById(categoryId).orElse(null);
     }
 
