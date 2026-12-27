@@ -1,17 +1,18 @@
-# Clothing Store
+# Debugging Clothing Store
 
-[One or two sentences: what the app does and who it's for.]
+This project involved debugging an existing application to
+identify and resolve issues affecting its functionality.
 
-## Features
+## Issues
 
-- [What a user can do, one line each]
-- [Another feature]
+- Category functionally not working
+- Bug 1: The search leaves products out
+- Bug 2: A product's stock doesn't save
 
 ## How to run it
 
 1. Clone the repository and open it in IntelliJ
 2. Run `ECommerceApplication.java`
-3. 
 
 ## Screenshots
 
