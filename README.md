@@ -11,7 +11,9 @@ identify and resolve issues affecting its functionality.
 ## How to run it
 
 1. Clone the repository and open it in IntelliJ
-2. Run `ECommerceApplication.java`
+2. Add the database script 
+3. Add DB_PASSWORD
+4. Run `ECommerceApplication.java`
 
 ## Screenshots
 
