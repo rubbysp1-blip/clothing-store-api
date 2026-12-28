@@ -3,11 +3,10 @@
 This project involved debugging an existing application to
 identify and resolve issues affecting its functionality.
 
-## Issues
+## Features
 
-- Category functionally not working
-- Bug 1: The search leaves products out
-- Bug 2: A product's stock doesn't save
+- User can choose type of category to sort clothing options.
+- Admin can update, delete and insert products (Admin Only).
 
 ## How to run it
 
@@ -16,9 +15,9 @@ identify and resolve issues affecting its functionality.
 
 ## Screenshots
 
-![The home screen](images/home-screen.png)
+![The home screen](images/category-list.jpg)
 
-![Another screen](images/[another-screen].png)
+![Another screen](images/updated-product.png)
 
 ## Interesting code
 
