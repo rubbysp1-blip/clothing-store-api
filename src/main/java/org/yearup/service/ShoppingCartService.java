@@ -43,7 +43,7 @@ public class ShoppingCartService
     }
 
     // add additional methods here
-    public ShoppingCart add(int userId, int productId){
+    public ShoppingCart addItem(int userId, int productId){
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
         if(cartItem != null){
@@ -60,7 +60,7 @@ public class ShoppingCartService
 
     }
 
-    public ShoppingCart update(int userId, int productId, int quantity)
+    public ShoppingCart updateCart(int userId, int productId, int quantity)
     {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
         if(cartItem != null){
