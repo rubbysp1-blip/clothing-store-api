@@ -3,12 +3,10 @@ package org.yearup.service;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
-import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
-import javax.naming.InterruptedNamingException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,10 +28,12 @@ public class ShoppingCartService
     {
         // load the user's cart rows, look up each product, and build the ShoppingCart
         List<CartItem> shoppingCarts = shoppingCartRepository.findByUserId(userId);
+
         ShoppingCart shoppingCart = new ShoppingCart();
         Map<Integer, ShoppingCartItem> cartItem = new HashMap<>();
-        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+
         for (CartItem cart : shoppingCarts) {
+            ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
             shoppingCartItem.setProduct(productService.getById(cart.getProductId()));
             shoppingCartItem.setQuantity(cart.getQuantity());
             cartItem.put(cart.getProductId(), shoppingCartItem);
