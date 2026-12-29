@@ -1,9 +1,11 @@
 package org.yearup.controllers;
 
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
@@ -46,9 +48,8 @@ public class ShoppingCartController
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
     @PostMapping("/products/{id}")
-    public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable int id )
+    public ResponseEntity<ShoppingCart> addToCart(Principal principal, @PathVariable int id )
     {
-        //Product saved = productService.create(product);
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
@@ -64,5 +65,17 @@ public class ShoppingCartController
 
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+    @DeleteMapping("")
+    public ResponseEntity<ShoppingCart> deleteCart(Principal principal)
+    {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
 
+        if (shoppingCartService.getByUserId(userId) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+
+
+        return ResponseEntity.ok(shoppingCartService.deleteCart(userId));
+    }
 }

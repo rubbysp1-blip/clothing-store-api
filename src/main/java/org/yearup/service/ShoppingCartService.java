@@ -1,5 +1,6 @@
 package org.yearup.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
@@ -7,6 +8,7 @@ import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
+import javax.naming.InterruptedNamingException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,5 +58,12 @@ public class ShoppingCartService
         shoppingCartRepository.save(cartItem);
         return getByUserId(userId);
 
+    }
+
+    @Transactional
+    public ShoppingCart deleteCart(int userId)
+    {
+        shoppingCartRepository.deleteByUserId(userId);
+        return getByUserId(userId);
     }
 }
