@@ -23,10 +23,26 @@ identify and resolve issues affecting its functionality.
 
 ## Interesting code
 
-[One piece of code you're proud of, and a sentence about why.]
+This code is interesting to me because it made think about what 
+arguments that were needed. Also made me pay more attention to 
+what is written in the JSON body request is important and it has to match 
+the annotation data type have to match.
 
 ```java
-[your code here]
+@PutMapping("/products/{id}")
+public ResponseEntity<ShoppingCart> updateProductQuantity(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem cartItem)
+{
+    String userName = principal.getName();
+    User user = userService.getByUserName(userName);
+    int userId = user.getId();
+
+    ShoppingCart updatedCart = shoppingCartService.updateCart(userId, id, cartItem.getQuantity());
+
+    if (updatedCart == null)
+        return ResponseEntity.notFound().build();
+
+    return ResponseEntity.ok(updatedCart);
+}
 ```
 
 ## Author

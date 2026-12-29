@@ -38,6 +38,7 @@ public class ShoppingCartService
             shoppingCartItem.setQuantity(cart.getQuantity());
             cartItem.put(cart.getProductId(), shoppingCartItem);
         }
+
         shoppingCart.setItems(cartItem);
         return shoppingCart;
     }
