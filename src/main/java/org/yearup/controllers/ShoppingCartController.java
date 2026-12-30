@@ -13,15 +13,12 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
-// convert this class to a REST controller
-// only logged in users should have access to these actions
 @RestController
 @RequestMapping("/cart")
 @PreAuthorize("isAuthenticated()")
 @CrossOrigin
 public class ShoppingCartController
 {
-    // a shopping cart controller depends on the service layer
     private final ShoppingCartService shoppingCartService;
     private final UserService userService;
 
@@ -30,7 +27,6 @@ public class ShoppingCartController
         this.userService = userService;
     }
 
-    // each method in this controller requires a Principal object as a parameter
     @GetMapping("")
     public ShoppingCart getCart(Principal principal)
     {
@@ -42,9 +38,6 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(userId);
     }
 
-    // add a POST method to add a product to the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // return the updated cart with status 201 Created
     @PostMapping("/products/{id}")
     public ResponseEntity<ShoppingCart> addToCart(Principal principal, @PathVariable int id )
     {
@@ -56,9 +49,6 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(added);
     }
 
-    // add a PUT method to update an existing product in the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
     @PutMapping("/products/{id}")
     public ResponseEntity<ShoppingCart> updateProductQuantity(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem cartItem)
     {
@@ -74,8 +64,6 @@ public class ShoppingCartController
         return ResponseEntity.ok(updatedCart);
     }
 
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
     @DeleteMapping("")
     public ResponseEntity<ShoppingCart> deleteCartItems(Principal principal)
     {

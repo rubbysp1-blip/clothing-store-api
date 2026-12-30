@@ -13,7 +13,6 @@ import org.yearup.repository.ShoppingCartRepository;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Service
 public class ShoppingCartService
@@ -46,7 +45,6 @@ public class ShoppingCartService
         return shoppingCart;
     }
 
-    // add additional methods here
     public ShoppingCart addItem(int userId, int productId){
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
