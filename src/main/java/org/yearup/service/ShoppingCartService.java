@@ -1,8 +1,11 @@
 package org.yearup.service;
 
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
+import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
@@ -10,11 +13,12 @@ import org.yearup.repository.ShoppingCartRepository;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
+
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
@@ -26,7 +30,6 @@ public class ShoppingCartService
 
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
         List<CartItem> shoppingCarts = shoppingCartRepository.findByUserId(userId);
 
         ShoppingCart shoppingCart = new ShoppingCart();
@@ -47,9 +50,16 @@ public class ShoppingCartService
     public ShoppingCart addItem(int userId, int productId){
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
-        if(cartItem != null){
+        Product existingProduct = productService.getById(productId);
+        if(existingProduct == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
+        }
+
+        if (cartItem != null) {
+
             cartItem.setQuantity(cartItem.getQuantity() + 1);
-        } else{
+
+        } else {
             cartItem = new CartItem();
 
             cartItem.setQuantity(1);
@@ -64,12 +74,15 @@ public class ShoppingCartService
     public ShoppingCart updateCart(int userId, int productId, int quantity)
     {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if(cartItem != null){
-            cartItem.setQuantity(quantity);
 
-            shoppingCartRepository.save(cartItem);
+        if(quantity < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request");
         }
 
+        if(cartItem != null){
+            cartItem.setQuantity(quantity);
+            shoppingCartRepository.save(cartItem);
+        }
         return getByUserId(userId);
     }
 
