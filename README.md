@@ -7,19 +7,23 @@ identify and resolve issues affecting its functionality.
 
 - User can choose type of category to sort clothing options.
 - Admin can update, delete and insert products (Admin Only).
+- Logged-In User can add to cart or delete the whole cart.
+- Logged-In user is able to change their profile information.
 
 ## How to run it
 
 1. Clone the repository and open it in IntelliJ
-2. Add the database script 
-3. Add DB_PASSWORD
+2. Add and run the database script (create_database_clothingstore.sql)
+3. Add DB_PASSWORD to configuration 
 4. Run `ECommerceApplication.java`
 
 ## Screenshots
 
-![The home screen](images/category-list.jpg)
+![The web categorys](images/category-list.jpg)
 
-![Another screen](images/updated-product.png)
+![passing-request.png](images/passing-request.png)
+
+![passing-request3.png](images/passing-request3.png)
 
 ## Interesting code
 
